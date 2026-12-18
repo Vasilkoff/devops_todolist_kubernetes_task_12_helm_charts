@@ -25,8 +25,5 @@ kubectl wait --namespace ingress-nginx \
   --selector=app.kubernetes.io/component=controller \
   --timeout=180s
 
-# 4. Deploy todoapp helm chart (includes mysql sub-chart)
+# 4. Deploy todoapp helm chart (includes mysql sub-chart and Ingress)
 helm upgrade --install todoapp "${CHART_PATH}"
-
-# 5. Apply Ingress resource
-kubectl apply -f .infrastructure/ingress/ingress.yml

@@ -15,7 +15,7 @@ Run the bootstrap script from the root of the repository:
 bash bootstrap.sh
 ```
 
-The script creates a `kind` cluster, taints the `app=mysql` nodes, installs the Ingress controller and deploys the `todoapp` Helm chart (with the `mysql` sub-chart).
+The script creates a `kind` cluster, taints the `app=mysql` nodes, installs the Ingress controller and deploys the `todoapp` Helm chart (with the `mysql` sub-chart and Ingress).
 
 ## Validate
 
@@ -28,8 +28,8 @@ The script creates a `kind` cluster, taints the `app=mysql` nodes, installs the 
 2. Check that all pods are running:
 
     ```bash
-    kubectl get pods -n mysql
-    kubectl get pods -n todoapp
+    kubectl get pods -n mysql-mysql
+    kubectl get pods -n todoapp-todoapp
     ```
 
 3. Check all resources:
