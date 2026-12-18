@@ -22,7 +22,7 @@ The script creates a `kind` cluster, taints the `app=mysql` nodes, installs the 
 1. Check that the Helm release is deployed:
 
     ```bash
-    helm list
+    helm list -A
     ```
 
 2. Check that all pods are running:

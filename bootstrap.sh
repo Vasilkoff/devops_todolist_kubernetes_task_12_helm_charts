@@ -2,14 +2,16 @@
 set -e
 
 CLUSTER_NAME="kind"
-CHART_PATH="./helm-chart/todoapp"
+CHART_PATH="./.infrastructure/helm-chart/todoapp"
 
 # 1. Create kind cluster (skip if it already exists)
 if ! kind get clusters | grep -qx "${CLUSTER_NAME}"; then
   kind create cluster --name "${CLUSTER_NAME}" --config cluster.yml
 fi
 
-# 2. Taint nodes labeled with app=mysql
+# 2. Inspect nodes for labels and taints, then taint nodes labeled with app=mysql
+kubectl get nodes --show-labels
+kubectl describe nodes | grep -E "^Name:|^Taints:"
 kubectl taint nodes -l app=mysql app=mysql:NoSchedule --overwrite
 
 # 3. Install Ingress Controller and wait until it is ready
